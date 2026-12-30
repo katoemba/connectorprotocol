@@ -140,7 +140,7 @@ public final class PlayerManager {
     /// through the restore. Otherwise a crash at that moment would lose every player not restored yet.
     private var restoringPlayers: [PersistedPlayer] = []
 
-    #if os(iOS)
+    #if os(iOS) || os(tvOS)
     private var lifecycleObservers: [NSObjectProtocol] = []
     #endif
 
@@ -344,7 +344,7 @@ public final class PlayerManager {
         persistState()
     }
 
-    #if os(iOS)
+    #if os(iOS) || os(tvOS)
     public func startApplicationLifecycleMonitoring(notificationCenter: NotificationCenter = .default, selectedPlayerIDDefaultKey: String) {
         guard lifecycleObservers.isEmpty else {
             return
